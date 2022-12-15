@@ -97,6 +97,7 @@ int main() {
 	prog.unUse();
 
 	SDL_Event e;
+	int f = 0;
 	while (disp.open) {
 		while (SDL_PollEvent(&e)) {
 			if (e.type == SDL_QUIT) {
@@ -109,12 +110,18 @@ int main() {
 		glBindVertexArray(vao);
 		prog.use();
 
+		matrix[MODEL] = glm::translate(glm::mat4(1.0), glm::vec3(0.0, sin(f / 50.0), 0.0));
+
+		glUniformMatrix4fv(uni[MODEL], 1, GL_FALSE, glm::value_ptr(matrix[MODEL]));
+
 		glDrawElements(GL_TRIANGLES, sizeof idc / sizeof *idc, GL_UNSIGNED_SHORT, (GLvoid*) 0);
 
 		prog.unUse();
 		glBindVertexArray(0);
 
 		disp.update();
+
+		f++;
 	}
 	
 	glDeleteBuffers(1, &vbo);
